@@ -1,0 +1,19 @@
+{
+  "name": "kadera",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create kadera",
+    "db:init": "wrangler d1 execute kadera --remote --file=./schema.sql",
+    "db:init:local": "wrangler d1 execute kadera --local --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  },
+  "dependencies": {
+    "@cf-wasm/photon": "^0.4.2",
+    "workers-og": "^0.0.27"
+  }
+}

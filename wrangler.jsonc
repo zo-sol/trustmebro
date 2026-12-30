@@ -1,0 +1,25 @@
+{
+  "name": "kadera",
+  "main": "src/index.js",
+  "compatibility_date": "2024-11-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kadera",
+      "database_id": "48f41aaa-2567-4576-bcfe-9f73de9fd612"
+    }
+  ],
+  // Uploaded photos (already shrunk to WebP in the browser) live here. Free tier:
+  // 10 GB + free egress. Create once: npx wrangler r2 bucket create kadera-img
+  "r2_buckets": [
+    {
+      "binding": "IMG",
+      "bucket_name": "kadera-img"
+    }
+  ],
+  "triggers": {
+    // Prune old, unpopular articles once a day to keep the free D1 small.
+    "crons": ["0 18 * * *"]
+  },
+  "observability": { "enabled": true }
+}
